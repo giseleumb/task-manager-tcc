@@ -131,6 +131,10 @@ test('HIS02 - registrar evento de edição', async ({ page }) => {
     .fill(novoTitulo);
 
   await page
+    .locator('#justificativa-edicao')
+    .fill('Atualização da tarefa para registrar o histórico.');
+
+  await page
     .locator('#salvar-edicao')
     .click();
 

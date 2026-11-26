@@ -83,6 +83,10 @@ test('EDI02 - editar tarefa e confirmar alteração', async ({ page }) => {
     .fill(novaDescricao);
 
   await page
+    .locator('#justificativa-edicao')
+    .fill('Atualização das informações da tarefa.');
+
+  await page
     .locator('#salvar-edicao')
     .click();
 
@@ -187,6 +191,10 @@ test('EDI03 - cancelar confirmação de edição', async ({ page }) => {
   await page
     .locator('#titulo-tarefa')
     .fill(tituloNaoSalvo);
+
+  await page
+    .locator('#justificativa-edicao')
+    .fill('Verificação do cancelamento da edição.');
 
   await page
     .locator('#salvar-edicao')
