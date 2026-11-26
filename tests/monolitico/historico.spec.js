@@ -131,7 +131,7 @@ test('HIS02 - registrar evento de edição', async ({ page }) => {
     .fill(novoTitulo);
 
   await page
-    .locator('#salvar-edicao')
+    .locator('#confirmar-edicao-tarefa')
     .click();
 
   const modal = page.getByRole('dialog');

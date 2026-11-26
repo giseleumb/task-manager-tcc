@@ -83,7 +83,7 @@ test('EDI02 - editar tarefa e confirmar alteração', async ({ page }) => {
     .fill(novaDescricao);
 
   await page
-    .locator('#salvar-edicao')
+    .locator('#confirmar-edicao-tarefa')
     .click();
 
   // =========================
@@ -189,7 +189,7 @@ test('EDI03 - cancelar confirmação de edição', async ({ page }) => {
     .fill(tituloNaoSalvo);
 
   await page
-    .locator('#salvar-edicao')
+    .locator('#confirmar-edicao-tarefa')
     .click();
 
   // =========================
@@ -285,7 +285,7 @@ test('EDI04 - impedir edição sem título', async ({ page }) => {
     .fill('');
 
   await page
-    .locator('#salvar-edicao')
+    .locator('#confirmar-edicao-tarefa')
     .click();
 
   // Validação
@@ -348,7 +348,7 @@ test('EDI05 - impedir edição sem descrição', async ({ page }) => {
     .fill('');
 
   await page
-    .locator('#salvar-edicao')
+    .locator('#confirmar-edicao-tarefa')
     .click();
 
   // Validação
