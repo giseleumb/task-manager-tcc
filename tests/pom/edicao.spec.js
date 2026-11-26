@@ -40,7 +40,8 @@ test('EDI02 - editar tarefa e confirmar alteração', async ({ page }) => {
   // Edição e confirmação pela modal personalizada.
   await editar.preencherAlteracoes({
     titulo: novoTitulo,
-    descricao: novaDescricao
+    descricao: novaDescricao,
+    justificativa: 'Atualização das informações da tarefa.'
   });
   await editar.solicitarSalvar();
   await expect(editar.modal).toBeVisible();
@@ -77,7 +78,7 @@ test('EDI03 - cancelar confirmação de edição', async ({ page }) => {
   await lista.editarTarefa(tituloOriginal);
   await editar.aguardarFormulario();
 
-  await editar.preencherAlteracoes({ titulo: tituloNaoSalvo });
+  await editar.preencherAlteracoes({ titulo: tituloNaoSalvo, justificativa: 'Verificação do cancelamento da edição.' });
   await editar.solicitarSalvar();
   await expect(editar.modal).toBeVisible();
   await editar.cancelarEdicao();

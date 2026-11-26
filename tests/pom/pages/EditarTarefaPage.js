@@ -4,6 +4,7 @@ class EditarTarefaPage {
     this.formulario = page.locator('#form-tarefa');
     this.titulo = page.locator('#titulo-tarefa');
     this.descricao = page.locator('#descricao-tarefa');
+    this.justificativa = page.locator('#justificativa-edicao');
     this.criadoPor = page.locator('#criado-por');
     this.botaoSalvar = page.locator('#salvar-edicao');
     this.mensagem = page.locator('#mensagem');
@@ -14,9 +15,10 @@ class EditarTarefaPage {
     await this.formulario.waitFor({ state: 'visible' });
   }
 
-  async preencherAlteracoes({ titulo, descricao } = {}) {
+  async preencherAlteracoes({ titulo, descricao, justificativa } = {}) {
     if (titulo !== undefined) await this.titulo.fill(titulo);
     if (descricao !== undefined) await this.descricao.fill(descricao);
+    if (justificativa !== undefined) await this.justificativa.fill(justificativa);
   }
 
   async solicitarSalvar() {

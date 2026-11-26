@@ -58,7 +58,7 @@ test('HIS02 - registrar evento de edição', async ({ page }) => {
   await expect(lista.linhaDaTarefa(tituloOriginal)).toBeVisible({ timeout: 10000 });
   await lista.editarTarefa(tituloOriginal);
   await editar.aguardarFormulario();
-  await editar.preencherAlteracoes({ titulo: novoTitulo });
+  await editar.preencherAlteracoes({ titulo: novoTitulo, justificativa: 'Atualização da tarefa para registrar o histórico.' });
   await editar.solicitarSalvar();
   await expect(editar.modal).toBeVisible();
   await editar.confirmarEdicao();
