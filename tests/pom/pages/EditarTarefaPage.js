@@ -5,7 +5,7 @@ class EditarTarefaPage {
     this.titulo = page.locator('#titulo-tarefa');
     this.descricao = page.locator('#descricao-tarefa');
     this.criadoPor = page.locator('#criado-por');
-    this.botaoSalvar = page.locator('#salvar-edicao');
+    this.botaoSalvar = page.locator('#confirmar-edicao-tarefa');
     this.mensagem = page.locator('#mensagem');
     this.modal = page.getByRole('dialog');
   }
